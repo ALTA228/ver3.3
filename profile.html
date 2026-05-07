@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Термінал Користувача</title>
+</head>
+<body bgcolor="#0a0f18" text="#e0e6ed" link="#00d4ff" vlink="#009ec1">
+
+    <br>
+    <h1 align="center"><font color="#00d4ff" face="Arial">VITAL<span>SYNC</span> :: ТЕРМІНАЛ</font></h1>
+    <hr color="#00d4ff" size="1" width="90%">
+
+    <table border="0" width="95%" align="center" cellpadding="10">
+        <tr>
+            <td width="300" align="center" valign="top" style="border-right: 1px solid #1a2635;">
+                <br>
+                <img src="media/ava.jpg" width="220" style="border: 3px solid #00d4ff; border-radius: 15px; filter: drop-shadow(0 0 10px #00d4ff);">
+
+                <h2 id="user-name" style="letter-spacing: 2px;">ЗАВАНТАЖЕННЯ...</h2>
+                <font color="#00d4ff"><b id="user-id-display">ID: ---</b></font>
+                <br><br>
+                <hr color="#1a2635" width="80%">
+
+                <h3 align="center" style="color: #00d4ff;">МЕНЮ СИСТЕМИ:</h3>
+                <table border="0" align="center" cellpadding="5">
+                    <tr>
+                        <td align="center">
+                            <a href="index.html" title="Головний модуль">
+                                <img src="media/icon_home.png" width="75" style="border: 1px solid #00d4ff; border-radius: 5px; filter: drop-shadow(0 0 5px #00d4ff);">
+                            </a>
+                        </td>
+                        <td align="center">
+                            <a href="activity.html" title="Аналіз активності">
+                                <img src="media/icon_activity.png" width="75" style="border: 1px solid #00d4ff; border-radius: 5px; filter: drop-shadow(0 0 5px #00d4ff);">
+                            </a>
+                        </td>
+                        <td align="center">
+                            <a href="sleep.html" title="Моніторинг сну">
+                                <img src="media/icon_sleep.png" width="75" style="border: 1px solid #00d4ff; border-radius: 5px; filter: drop-shadow(0 0 5px #00d4ff);">
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+
+                <br>
+                <hr color="#1a2635" width="80%">
+                <div align="center">
+                    <input type="button" value="ВИХІД ІЗ СИСТЕМИ" onclick="logout()"
+                           style="background: #ff4b2b; color: #fff; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold; margin-top: 10px; box-shadow: 0 0 10px #ff4b2b;">
+                </div>
+            </td>
+
+            <td valign="top" bgcolor="#0f172a" style="border-radius: 20px;">
+                <h3 style="color: #00d4ff; border-bottom: 2px solid #1a2635; padding-bottom: 10px;">
+                    [ ЗАВАНТАЖЕННЯ БІОМЕТРИЧНИХ ДАНИХ ]
+                </h3>
+
+                <form id="sync-form">
+                    <table border="0" cellpadding="8">
+                        <tr>
+                            <td><font color="#94a3b8">Ваша вага:</font></td>
+                            <td><input type="text" id="in-weight" size="8" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px;"> <font color="#00d4ff">KG</font></td>
+                        </tr>
+                        <tr>
+                            <td><font color="#94a3b8">Ваш зріст:</font></td>
+                            <td><input type="text" id="in-height" size="8" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px;"> <font color="#00d4ff">CM</font></td>
+                        </tr>
+                        <tr>
+                            <td><font color="#94a3b8">Активність (км):</font></td>
+                            <td><input type="text" id="in-activity" size="8" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px;"> <font color="#00d4ff">KM</font></td>
+                        </tr>
+                        <tr>
+                            <td><font color="#94a3b8">Калорії (kcal):</font></td>
+                            <td><input type="text" id="in-kcal" size="8" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px;"> <font color="#00d4ff">KCAL</font></td>
+                        </tr>
+                        <tr>
+                            <td><font color="#94a3b8">Час сну (год):</font></td>
+                            <td><input type="text" id="in-sleep" size="8" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px;"> <font color="#00d4ff">HR</font></td>
+                        </tr>
+                        <tr>
+                            <td><font color="#94a3b8">Вода (літри):</font></td>
+                            <td><input type="text" id="in-water" size="8" style="background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px;"> <font color="#00d4ff">0.00L</font></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" align="left">
+                                <br>
+                                <input type="button" id="btn-process" value="ОБРОБИТИ ДАНІ"
+                                       style="background: #00d4ff; color: #0a0f18; border: none; padding: 12px 30px; font-weight: bold; cursor: pointer; border-radius: 5px; box-shadow: 0 0 15px #00d4ff;">
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <h3 align="center" style="color: #00d4ff;">Аналітичний дашборд VitalSync</h3>
+
+    <table border="1" width="98%" align="center" cellpadding="12" cellspacing="0" bordercolor="#00d4ff" bgcolor="#0b111a">
+        <tr bgcolor="#16212e">
+            <th><font color="#00d4ff">Категорія</font></th>
+            <th><font color="#00d4ff">Параметр</font></th>
+            <th><font color="#00d4ff">Значення</font></th>
+            <th><font color="#00d4ff">Дата запису</font></th>
+            <th><font color="#00d4ff">Статус</font></th>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td rowspan="3" align="center" bgcolor="#0d1724"><b>Антропометрія</b></td>
+            <td>Вага (KG)</td>
+            <td align="center" id="weight-display">0.0</td>
+            <td rowspan="3" align="center">2026-ACTIVE</td>
+            <td align="center"><font color="#2ecc71">Стабільно</font></td>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td>Зріст (CM)</td>
+            <td align="center" id="height-display">0</td>
+            <td align="center">Норма</td>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td>Індекс (BMI)</td>
+            <td align="center"><b id="bmi-display">0.0</b></td>
+            <td align="center"><font color="#00d4ff" id="bmi-status">Оптимально</font></td>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td rowspan="4" align="center" bgcolor="#0d1724"><b>Активність</b></td>
+            <td>Дистанція (KM)</td>
+            <td align="center" id="distance-display">0.0</td>
+            <td rowspan="4" align="center">ПОТОЧНА</td>
+            <td align="center"><font color="#f1c40f" id="activity-status">Добре</font></td>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td>Калорії (KCAL)</td>
+            <td align="center" id="kcal-display">0</td>
+            <td align="center">В нормі</td>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td>Час сну (HR)</td>
+            <td align="center" id="sleep-display">0</td>
+            <td align="center"><font color="#2ecc71" id="sleep-status">Відмінно</font></td>
+        </tr>
+        <tr style="color: #e0e6ed;">
+            <td>Вода (L)</td>
+            <td align="center" id="water-display">0.0</td>
+            <td align="center"><font color="#00d4ff">Гідрація</font></td>
+        </tr>
+    </table>
+
+    <script>
+        // Ініціалізація ID користувача
+        const currentUserId = localStorage.getItem('vitalsync_id') || 1;
+
+        // Функція завантаження даних
+        async function loadVitalSyncData() {
+            try {
+                const response = await fetch(`http://localhost:3000/api/dashboard/${currentUserId}`);
+                if (!response.ok) throw new Error('Помилка сервера');
+
+                const data = await response.json();
+
+                if (data) {
+                    // Оновлення текстових блоків профілю
+                    document.getElementById('user-name').innerText = data.login ? data.login.toUpperCase() : "КОРИСТУВАЧ";
+                    document.getElementById('user-id-display').innerText = `ID: ${currentUserId}-ACTIVE`;
+
+                    // Оновлення таблиці антропометрії
+                    document.getElementById('weight-display').innerText = data.weight || '0.0';
+                    document.getElementById('height-display').innerText = data.height || '0';
+                    document.getElementById('bmi-display').innerText = data.bmi || '0.0';
+                    document.getElementById('bmi-status').innerText = data.bmi_status || '---';
+
+                    // Оновлення таблиці активності
+                    document.getElementById('distance-display').innerText = data.distance_km || '0.0';
+                    document.getElementById('kcal-display').innerText = data.calories_intake || '0';
+                    document.getElementById('sleep-display').innerText = data.sleep_hours || '0';
+                    document.getElementById('water-display').innerText = data.water_liters || '0.0';
+
+                    if (document.getElementById('activity-status')) {
+                        document.getElementById('activity-status').innerText = data.activity_status || 'Добре';
+                    }
+                }
+            } catch (err) {
+                console.error('VitalSync Load Error:', err);
+                document.getElementById('user-id-display').innerText = `ID: ${currentUserId}-OFFLINE`;
+            }
+        }
+
+        // Обробка натискання кнопки "ОБРОБИТИ ДАНІ"
+        document.getElementById('btn-process').onclick = async () => {
+            const payload = {
+                userId: currentUserId,
+                weight: document.getElementById('in-weight').value,
+                height: document.getElementById('in-height').value,
+                steps: document.getElementById('in-activity').value,
+                sleep: document.getElementById('in-sleep').value,
+                water: document.getElementById('in-water').value,
+                kcal: document.getElementById('in-kcal').value
+            };
+            
+
+            try {
+                const res = await fetch('http://localhost:3000/api/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    alert('СИНХРОНІЗАЦІЯ ЗАВЕРШЕНА');
+                    await loadVitalSyncData();
+                }
+            } catch (err) {
+                alert('КРИТИЧНА ПОМИЛКА ПІДКЛЮЧЕННЯ');
+            }
+        };
+
+        // Функція виходу із системи
+        function logout() {
+            localStorage.removeItem('vitalsync_id');
+            window.location.href = 'register.html';
+        }
+
+        // Запуск завантаження при завантаженні вікна
+        window.onload = loadVitalSyncData;
+    </script>
+</body>
+</html>

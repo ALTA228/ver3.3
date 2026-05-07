@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Авторизація</title>
+    <style>
+        body {
+            background-color: #0a0f18; /* Темний фон як у терміналі */
+            color: #e0e6ed;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .auth-container {
+            background: #0f172a;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #1a2635;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #fff;
+            border-radius: 5px;
+            box-sizing: border-box; /* Щоб падінги не розширювали інпут */
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+        }
+
+        input[type="button"] {
+            width: 100%;
+            background: #00d4ff;
+            color: #0a0f18;
+            border: none;
+            padding: 15px;
+            margin-top: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+            input[type="button"]:hover {
+                background: #009ec1;
+                box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+                transform: translateY(-2px);
+            }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <h2 style="color: #00d4ff;">[ СТВОРЕННЯ ПРОФІЛЮ ]</h2>
+
+        <form id="reg-form">
+            <input type="text" id="reg-login" placeholder="ЛОГІН">
+            <input type="password" id="reg-pass" placeholder="ПАРОЛЬ">
+            <input type="button" value="ІНІЦІАЛІЗАЦІЯ" onclick="registerUser()">
+        </form>
+
+        <div class="footer-note">
+            VITALSYNC CORE SYSTEM v3.0<br>
+            &copy; 2026 Проєкт розроблено студентом Вульваріне
+        </div>
+    </div>
+
+    <script>
+        async function registerUser() {
+            const login = document.getElementById('reg-login').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            if (!login || !pass) {
+                alert("Помилка: Поля не можуть бути порожніми!");
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login: login, password: pass })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    localStorage.setItem('vitalsync_id', data.userId);
+                    window.location.href = 'profile.html';
+                } else {
+                    // Використовуємо текст помилки з сервера, якщо він є
+                    alert("Помилка: " + (data.error || "Невідома помилка"));
+                }
+            } catch (error) {
+                alert("Сервер не відповідає! Перевір, чи запущено node server.js");
+            }
+        }
+    </script>
+
+</body>
+</html>

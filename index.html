@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalSync — Твій шлях до гармонії</title>
+    <meta name="description" content="Презентація системи VitalSync">
+</head>
+<body bgcolor="#FFFFFF" text="#2C3E50" link="#3498DB" vlink="#2980B9">
+
+    <h1 align="center">Ласкаво просимо до VitalSync</h1>
+    <p align="center"><i>Синхронізація вашого життя та здоров'я в одному додатку</i></p>
+    <hr color="#3498DB" size="3" width="80%">
+
+    <table border="0" cellpadding="20" width="100%">
+        <tr>
+            <td width="40%" align="center">
+                <!-- Змінив href на виклик функції -->
+                <img src="media/logo.png" width="300" usemap="#vitalsync_map" border="0" alt="VitalSync Logo" style="border-radius: 20px;">
+                <map name="vitalsync_map">
+                    <area shape="circle" coords="150,150,120" href="javascript:void(0)" onclick="startVitalSync()" title="Перейти до системи">
+                </map>
+            </td>
+
+            <td valign="top">
+                <h2>Що таке VitalSync?</h2>
+                <p>
+                    <b>VitalSync</b> — це інноваційна екосистема для моніторингу ключових показників вашого організму.
+                    Ми створили цей проєкт, щоб допомогти людям знайти баланс між інтенсивним темпом сучасного життя.
+                </p>
+
+                <h3>Навіщо це потрібно?</h3>
+                <p>
+                    Більшість людей ігнорують сигнали свого тіла до того моменту, поки не стає запізно.
+                    VitalSync збирає дані про вашу <b>активність, сон та споживання калорій</b>.
+                </p>
+
+                <h3>Чим допоможе додаток?</h3>
+                <ul>
+                    <li><b>Автоматизація:</b> Без паперових щоденників.</li>
+                    <li><b>Аналітика:</b> Чіткі графіки прогресу.</li>
+                    <li><b>Підтримка:</b> Розумні рекомендації.</li>
+                </ul>
+
+                <div align="center">
+                    <br>
+                    <!-- Кнопка тепер викликає JS функцію -->
+                    <a href="javascript:void(0)" onclick="startVitalSync()" style="background-color: #3498DB; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-family: Arial, sans-serif;">
+                        ПОЧАТИ ВИКОРИСТАННЯ
+                    </a>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <hr color="#3498DB" width="90%">
+
+    <h2 align="center">Головне меню системи</h2>
+
+    <center>
+        <img src="media/human_map.png" width="400" height="600" usemap="#body_map" border="0">
+        <map name="body_map">
+            <area shape="circle" coords="200,80,45" href="javascript:void(0)" onclick="startVitalSync()" title="Перейти до розділу Сон">
+            <area shape="rect" coords="140,160,260,350" href="javascript:void(0)" onclick="startVitalSync()" title="Перейти до розділу Активність">
+        </map>
+    </center>
+
+    <br>
+
+    <div align="center" style="margin-top: 20px; margin-bottom: 20px;">
+        <audio src="media/background_theme.mp3" controls loop autoplay>
+            Ваш браузер не підтримує вбудоване аудіо.
+        </audio>
+    </div>
+
+    <p align="center">
+        <font size="2" color="#7F8C8D">&copy; 2026 Проєкт розроблено студентом Вульваріне</font>
+    </p>
+
+    <!-- СКРИПТ РОЗПОДІЛУ ПОТОКІВ -->
+    <script>
+        function startVitalSync() {
+            // Перевіряємо, чи є збережений ID у пам'яті браузера
+            const userId = localStorage.getItem('vitalsync_id');
+
+            if (userId) {
+                // Якщо користувач вже реєструвався — відправляємо в термінал профілю
+                window.location.href = 'profile.html';
+            } else {
+                // Якщо ID немає — відправляємо на сторінку реєстрації
+                window.location.href = 'register.html';
+            }
+        }
+    </script>
+</body>
+</html>
